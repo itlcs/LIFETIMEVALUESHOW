@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>The same renewal, two ways — Life Time Value</title>
+<style>
+  :root{--navy:#003359;--red:#f12c3e;--cyan:#64cfe9;--lblue:#0082a9;--ink:#1a2b3c;--line:#dde3ea;--paper:#f4f7fa;--good:#1a6b1a;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;}
+  body{font-family:"Avenir Next","Avenir","Segoe UI",Arial,sans-serif;background:#e9edf2;color:var(--ink);
+       line-height:1.5;display:flex;align-items:center;justify-content:center;padding:14px;}
+  .stage{width:100%;max-width:1180px;height:100%;min-height:560px;max-height:100%;background:#fff;border-radius:14px;
+         box-shadow:0 4px 24px rgba(0,0,0,.12);overflow:hidden;display:flex;flex-direction:column;}
+
+  header{background:var(--navy);color:#fff;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+  header h1{font-size:18px;font-weight:700;}
+  header p{font-size:12.5px;color:#9db4cc;margin-top:2px;}
+  .toggle{display:flex;background:#0b2740;border-radius:999px;padding:4px;gap:4px;}
+  .toggle button{appearance:none;border:none;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:700;
+                 padding:9px 18px;border-radius:999px;background:transparent;color:#8fa8c0;transition:.18s;white-space:nowrap;}
+  .toggle button.on{background:var(--red);color:#fff;}
+
+  .body{display:flex;flex:1;min-height:0;}
+  .talk{flex:1;padding:24px 28px;overflow-y:auto;}
+  .side{width:322px;border-left:1px solid var(--line);background:var(--paper);padding:20px;display:flex;flex-direction:column;gap:16px;overflow-y:auto;}
+
+  .scene{font-size:11px;font-weight:700;letter-spacing:.14em;color:#8fa0b2;text-transform:uppercase;}
+  .beattitle{font-size:21px;font-weight:700;color:var(--navy);margin:4px 0 18px;}
+  .line{display:flex;gap:11px;margin-bottom:14px;animation:in .3s ease both;}
+  @keyframes in{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+  .who{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:700;color:#fff;margin-top:2px;}
+  .who.c{background:var(--navy);} .who.d{background:#b7c1cb;}
+  .bub{padding:10px 14px;border-radius:12px;font-size:14.5px;max-width:87%;}
+  .line.c .bub{background:#eaf2f8;} .line.d .bub{background:#f2f4f6;color:#3c4a58;}
+  .bub em{color:#8fa0b2;font-style:italic;}
+
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px;}
+  .card h3{font-size:10px;font-weight:700;letter-spacing:.12em;color:#8fa0b2;text-transform:uppercase;margin-bottom:9px;}
+  .card ul{list-style:none;font-size:12.5px;color:#43596e;}
+  .card li{padding:3px 0 3px 12px;position:relative;}
+  .card li:before{content:"";position:absolute;left:0;top:11px;width:4px;height:4px;border-radius:50%;background:#b7c1cb;}
+  .meterwrap{display:flex;align-items:flex-end;gap:13px;}
+  .meter{flex:none;width:30px;height:104px;min-height:70px;background:#e6ebf0;border-radius:8px;position:relative;overflow:hidden;}
+  .fill{position:absolute;left:0;right:0;bottom:0;border-radius:8px;transition:height .5s cubic-bezier(.4,0,.2,1),background .35s;}
+  .mval{font-size:26px;font-weight:700;line-height:1;}
+  .mnote{font-size:12px;color:#7b8a99;margin-top:4px;}
+  .tech{font-size:13.5px;font-weight:700;color:var(--navy);} .tech.none{color:#a8121f;}
+  .techsub{font-size:12.5px;color:#6b7b8b;margin-top:5px;}
+  .think{flex:1;}
+  .think .head{display:flex;align-items:center;gap:8px;margin-bottom:9px;}
+  .think .av{width:21px;height:21px;border-radius:50%;background:#b7c1cb;color:#fff;font-size:9.5px;font-weight:700;display:grid;place-items:center;}
+  .think h3{margin:0;}
+  .thought{font-size:13.5px;line-height:1.55;font-style:italic;color:#43596e;border-left:3px solid #d7dde4;padding-left:11px;transition:border-color .35s;}
+  .thought.cold{border-left-color:var(--red);color:#7a4a4f;}
+  .thought.warm{border-left-color:var(--good);color:#2f4f38;}
+
+  footer{border-top:1px solid var(--line);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;}
+  .dots{display:flex;gap:8px;}
+  .dots button{appearance:none;border:none;cursor:pointer;width:30px;height:30px;border-radius:50%;background:#e6ebf0;
+               color:#7b8a99;font-family:inherit;font-size:12.5px;font-weight:700;transition:.15s;}
+  .dots button.on{background:var(--navy);color:#fff;} .dots button.done{background:#c6d3de;color:#43596e;}
+  .nav{display:flex;gap:10px;}
+  .nav button{appearance:none;border:1px solid var(--navy);cursor:pointer;font-family:inherit;font-size:13px;font-weight:700;
+              padding:9px 20px;border-radius:7px;background:#fff;color:var(--navy);}
+  .nav button.go{background:var(--navy);color:#fff;} .nav button:disabled{opacity:.3;cursor:default;}
+  @media(max-width:900px){.body{flex-direction:column;}.side{width:auto;border-left:none;border-top:1px solid var(--line);}}
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <header>
+    <div>
+      <h1>The same renewal, two ways</h1>
+      <p>A consultant <b style="color:#fff">(C)</b> and David <b style="color:#fff">(D)</b> — training to be a professor, needs English to apply to an American university next year. Signed 9 months, 3 Levels done, 4 months left.</p>
+    </div>
+    <div class="toggle">
+      <button id="tBad" class="on" onclick="setMode('usual')">How it usually goes</button>
+      <button id="tGood" onclick="setMode('good')">How the consultant should do it</button>
+    </div>
+  </header>
+
+  <div class="body">
+    <div class="talk" id="talk"></div>
+    <div class="side">
+      <div class="card">
+        <h3>Her notes on David</h3>
+        <ul>
+          <li>Goal: a post at an American university, end of next year</li>
+          <li>Hot button: the application — he is scared of missing it</li>
+          <li>3 Levels done, on track</li>
+          <li>Coach at the last Advising Session: “much more confident speaking”</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Is David moving towards renewing?</h3>
+        <div class="meterwrap">
+          <div class="meter"><div class="fill" id="fill"></div></div>
+          <div><div class="mval" id="mval">30</div><div class="mnote" id="mnote">before the call</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Technique in use</h3>
+        <div class="tech" id="tech">—</div>
+        <div class="techsub" id="techsub"></div>
+      </div>
+      <div class="card think">
+        <div class="head"><div class="av">D</div><h3>What David is thinking</h3></div>
+        <div class="thought" id="thought">—</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="dots" id="dots"></div>
+    <div class="nav">
+      <button id="prev" onclick="go(-1)">Back</button>
+      <button id="next" class="go" onclick="go(1)">Next beat</button>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+/* Observation only. The learner controls the pace and the toggle. */
+
+var BEATS = [
+ {scene:"Scene one · the phone call", title:"What you call the appointment",
+  good:{lines:[
+    ["c","Hi David, it’s Ana from Wall Street English. I’d like to offer you an appointment to look at how you’re progressing and give you some advice on your study habits."],
+    ["d","Oh — sure. That would actually be useful."]],
+   tech:"Value wording", sub:"Never “renewal appointment”. She named what he gets: a progress review. It is also the more accurate description of the hour.",
+   think:"Someone is paying attention to how I’m doing. Good — I could use a second opinion.", meter:44, note:"the appointment sounds useful"},
+  usual:{lines:[
+    ["c","Hi David, I’m calling to book your renewal appointment."],
+    ["d","<em>(pause)</em> My renewal? I’ve still got four months left."]],
+   tech:"None", none:true, sub:"He heard “renewal”, so he heard “they want to sell me the next course”. The appointment is devalued before it exists.",
+   think:"They want to sell me the next one already, and I haven’t even finished this one.", meter:24, note:"guarded"}},
+
+ {scene:"Scene one · the phone call", title:"Making sure he shows up",
+  good:{lines:[
+    ["c","You’ve got an Encounter on Thursday, haven’t you? How about we meet right afterwards — say two o’clock?"],
+    ["d","Two o’clock works."],
+    ["c","Perfect. I’ve put Thursday the 14th at two in my diary, and I’ll come and get you after your Encounter. Thursday at two, yes?"],
+    ["d","Thursday at two. Got it."]],
+   tech:"Three Yeses + Anchoring", sub:"She attached the meeting to something he was already coming in for, then repeated the date and time twice. A reminder goes out afterwards.",
+   think:"She’s written it in her diary and she’ll be waiting for me. I’m not going to just not turn up.", meter:60, note:"the appointment is binding"},
+  usual:{lines:[
+    ["c","When could you come in?"],
+    ["d","Er… next week sometime? Wednesday maybe."],
+    ["c","Great, see you Wednesday then. Bye!"]],
+   tech:"None", none:true, sub:"No yeses, no anchor, no reminder — and an extra trip he has no other reason to make. This is the appointment that quietly does not happen.",
+   think:"Wednesday. I think. I’ll check later if I have time — I’m fairly busy that week.", meter:18, note:"a soft yes, easily dropped"}},
+
+ {scene:"Scene two · the appointment", title:"The ask",
+  good:{lines:[
+    ["c","Before anything else — how do you feel about how it’s going?"],
+    ["d","Better than I expected, honestly."],
+    ["c","Your Coach said the same thing after your last Advising Session. Look — remember how hard it was for you to speak when you started? You’ve done three Levels. Let’s look at how the next course gets you all the way to that application."],
+    ["d","<em>(sits back)</em> I hadn’t really thought about how close I actually am."]],
+   tech:"Personalised from the notes", sub:"His progress, his original goal and his hot button — the American university. Nothing generic, and the word “renewal” never appears.",
+   think:"She remembers why I started. And she’s right, the application is next year — I can’t stop now and start again.", meter:76, note:"he is picturing the goal"},
+  usual:{lines:[
+    ["c","So — you’re nearly at the end of your course. Do you want to continue?"],
+    ["d","<em>(pause)</em> I don’t know. Let me think about it."]],
+   tech:"None", none:true, sub:"One of the four lines that make “no” easy. It presents the renewal as a fresh decision and hands him a yes/no gate to close.",
+   think:"Do I want to continue? I don’t know. That’s a big question to answer right now.", meter:12, note:"handed a yes/no gate"}},
+
+ {scene:"Scene two · the appointment", title:"The hesitation",
+  good:{lines:[
+    ["d","I’d like to continue… but not right now."],
+    ["c","Ok, that’s interesting — and I’ve had other students say that too. How long were you thinking of taking a break for?"],
+    ["d","Six months? Maybe a bit more."],
+    ["c","That’s a long time. May I ask why?"],
+    ["d","I’ve got a heavy teaching term coming up and two papers to finish."]],
+   tech:"Accept &amp; Respect → Question &amp; Understand", sub:"She accepted it without arguing, then asked twice. The stated objection was a break; the real one is a busy term — which is a different problem with a different solution.",
+   think:"She didn’t try to talk me out of it. She actually asked why.", meter:74, note:"the real reason is now on the table"},
+  usual:{lines:[
+    ["d","I’d like to continue… but not right now."],
+    ["c","I understand — but a break would really set you back. You’d lose a lot of what you’ve learned. Honestly, the best thing is to sign now and keep going."],
+    ["d","<em>(shrugs)</em> Maybe. I’ll think about it."]],
+   tech:"None", none:true, sub:"Treated before investigating. The argument may even be true, but it is aimed at a break — and a break was never the problem.",
+   think:"She’s not listening. I said not right now and she went straight to signing.", meter:8, note:"pushed, not heard"}},
+
+ {scene:"Scene two · the appointment", title:"The treatment",
+  good:{lines:[
+    ["c","Then let’s not stop — let’s change the shape of it. If we move you to a more flexible option you can keep going through the busy term at a slower rhythm, and pick the pace back up after. You’d still make the application with time to spare."],
+    ["d","So I wouldn’t have to choose between the two."],
+    ["c","No. And I’d rather you kept moving slowly than stopped completely."],
+    ["d","Alright. Let’s do that."]],
+   tech:"Treat what you found", sub:"The solution is aimed at the busy term, not at the break. Six months off would have cost him the application; a slower rhythm costs him nothing.",
+   think:"That solves it. I was choosing between two things and I don’t have to.", meter:92, note:"he re-signed"},
+  usual:{lines:[
+    ["c","Well, think about it — but the offer we have on now finishes at the end of the month."],
+    ["d","Right. I’ll let you know."]],
+   tech:"None", none:true, sub:"With no real objection found, all that is left is pressure and a deadline. He leaves with the same problem he arrived with.",
+   think:"So now there’s a deadline as well. I’ll deal with it later. Or not.", meter:5, note:"gone, politely"}},
+
+ {scene:"Scene two · the appointment", title:"The referral",
+  good:{lines:[
+    ["c","One more thing, while you’re happy with me — who else do you know who’d love to get where you are? Anyone in your department preparing for something abroad?"],
+    ["d","Actually… two of my colleagues asked me about it last month. I’ll send them your way."]],
+   tech:"Asked at the high point, and specific", sub:"She asked at the moment he felt best, and she named a group instead of saying “if you know anyone”. A vague ask makes the student do the thinking, and produces nothing.",
+   think:"I’ve already been telling people about this. I just never thought to say so.", meter:96, note:"two warm leads"},
+  usual:{lines:[
+    ["c","Oh — and if you know anyone who might be interested, let me know."],
+    ["d","Sure, will do."]],
+   tech:"None", none:true, sub:"Asked of a student who has just said no, in the vaguest possible form. Both halves are wrong: the wrong moment and a question with no thinking done for him.",
+   think:"Know anyone interested in what, exactly? I’ll say yes so we can finish.", meter:4, note:"nothing will come of it"}}
+];
+
+var beat = 0, mode = 'usual';
+
+function setMode(m){
+  mode = m;
+  document.getElementById('tGood').className = (m==='good' ? 'on' : '');
+  document.getElementById('tBad').className  = (m==='usual' ? 'on' : '');
+  render();
+}
+function go(d){ beat = Math.max(0, Math.min(BEATS.length-1, beat+d)); render(); }
+function jump(i){ beat = i; render(); }
+
+function render(){
+  var b = BEATS[beat], v = b[mode];
+  var t = document.getElementById('talk');
+  var h = '<div class="scene">'+b.scene+'</div><div class="beattitle">'+b.title+'</div>';
+  v.lines.forEach(function(l,i){
+    var who = l[0]==='c' ? 'C' : 'D';
+    h += '<div class="line '+l[0]+'" style="animation-delay:'+(i*.07)+'s"><div class="who '+l[0]+'">'+who+
+         '</div><div class="bub">'+l[1]+'</div></div>';
+  });
+  t.innerHTML = h; t.scrollTop = 0;
+
+  var col = v.meter>=60 ? '#1a6b1a' : (v.meter>=30 ? '#e8a33d' : '#f12c3e');
+  document.getElementById('fill').style.height = v.meter+'%';
+  document.getElementById('fill').style.background = col;
+  document.getElementById('mval').textContent = v.meter;
+  document.getElementById('mval').style.color = col;
+  document.getElementById('mnote').textContent = v.note;
+
+  var te = document.getElementById('tech');
+  te.innerHTML = v.tech; te.className = 'tech' + (v.none ? ' none' : '');
+  document.getElementById('techsub').innerHTML = v.sub;
+
+  var th = document.getElementById('thought');
+  th.textContent = '“' + v.think + '”';
+  th.className = 'thought ' + (v.meter>=60 ? 'warm' : (v.meter>=30 ? '' : 'cold'));
+
+  var d='';
+  for (var i=0;i<BEATS.length;i++) d += '<button class="'+(i===beat?'on':(i<beat?'done':''))+'" onclick="jump('+i+')">'+(i+1)+'</button>';
+  document.getElementById('dots').innerHTML = d;
+  document.getElementById('prev').disabled = (beat===0);
+  document.getElementById('next').disabled = (beat===BEATS.length-1);
+  document.getElementById('next').textContent = (beat===BEATS.length-1) ? 'End of the renewal' : 'Next beat';
+}
+
+document.addEventListener('keydown', function(e){
+  if (e.key==='ArrowRight') go(1);
+  if (e.key==='ArrowLeft') go(-1);
+  if (e.key==='t'||e.key==='T') setMode(mode==='good'?'usual':'good');
+});
+render();
+</script>
+</body>
+</html>
